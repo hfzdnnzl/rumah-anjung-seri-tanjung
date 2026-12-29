@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumah Anjung Seri Tanjung — Revision E · Interactive 3D Studio</title>
+<style>
+:root{background:#1b2821;color:#f3ecdc;font-family:system-ui,sans-serif;--line:#faf4dc30;--accent:#dbc18e}
+*{box-sizing:border-box}body{margin:0}main{height:100dvh;min-height:520px;display:flex;flex-direction:column}a{color:#efe4cc;text-underline-offset:3px}
+header{border-bottom:1px solid var(--line);padding:.6rem 1.35rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.eyebrow,.nav-label{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:.64rem}
+h1{font:500 clamp(1.2rem,3vw,1.95rem)/1.05 Georgia,serif;margin:.18rem 0 0}
+.toolbar{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center}
+#stage{min-height:260px;position:relative;flex:1 1 auto;background:#e6dfd1;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.room{position:absolute;left:1.35rem;bottom:1.1rem;max-width:min(31rem,calc(100% - 2.7rem));z-index:2;padding:.72rem .98rem;background:#172620eb;border-left:2px solid #c9ab75;pointer-events:none}
+.room h2{margin:0;font:500 clamp(1.1rem,2.6vw,1.55rem)/1.12 Georgia,serif}.room p{margin:.28rem 0 0;font-size:.77rem;color:#e6e1d6;line-height:1.35}
+footer{padding:.55rem 1.35rem;border-top:1px solid var(--line)}#nav{display:flex;flex-direction:column;gap:.32rem}.nav-group{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}.nav-label{min-width:6.4rem}
+button{font:600 .73rem/1.25 system-ui,sans-serif;background:transparent;color:inherit;border:1px solid var(--line);padding:.30rem .54rem;border-radius:.16rem;cursor:pointer}
+button[aria-pressed=true]{background:#eadfc2;color:#1f342a;border-color:#eadfc2}button:hover,button:focus-visible,a:focus-visible{outline:2px solid #dac191;outline-offset:2px}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;margin-top:.45rem;font-size:.72rem;color:#dddbc8}
+#failure{position:absolute;background:#232f27;color:#f3ecdc;left:1rem;top:1rem;padding:.7rem;z-index:4}
+.still main{min-height:0}.still header,.still footer,.still .room{display:none}
+@media(max-width:720px){header,footer{padding:.5rem .7rem}.room{left:.7rem;bottom:.6rem;max-width:calc(100% - 1.4rem)}.nav-label{min-width:100%}button{font-size:.67rem}.room p{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="eyebrow">Revision E · Interactive 3D &amp; Room Exhibits</div><h1>Rumah Anjung Seri Tanjung</h1></div>
+    <div class="toolbar" aria-label="View and lighting controls">
+      <button type="button" data-mode="exterior">Exterior 3D</button>
+      <button type="button" data-mode="whole" aria-pressed="true">Whole house</button>
+      <button type="button" data-mode="exhibit">Room exhibit</button>
+      <button type="button" data-mode="walk">Walk inside</button>
+      <button type="button" data-wall="cutaway" aria-pressed="true">Cutaway walls</button>
+      <button type="button" data-wall="full">Full height</button>
+      <button type="button" data-level="both" aria-pressed="true">Both floors</button>
+      <button type="button" data-level="lower">Lower</button>
+      <button type="button" data-level="upper">Upper</button>
+      <button type="button" data-light="daylight" aria-pressed="true">Daylight</button>
+      <button type="button" data-light="evening">Evening</button>
+      <button type="button" id="doors" aria-pressed="true">Doors open</button>
+      <a href="../index.html">Design review</a>
+    </div>
+  </header>
+  <div id="stage">
+    <p id="failure" hidden>3D needs WebGL. Use the <a href="../index.html">design review</a> instead.</p>
+    <div class="room" aria-live="polite"><h2 id="room-title"></h2><p id="room-description"></p></div>
+  </div>
+  <footer>
+    <nav id="nav" aria-label="Interior views"></nav>
+    <div class="tools"><button id="reset" type="button">Reset view</button><span id="hint"></span></div>
+  </footer>
+</main>
+<script>window.addEventListener('error',e=>{window.studioError=e.message;document.querySelector('#failure').hidden=false;});</script>
+<!-- BUNDLED SCRIPT -->
+</body>
+</html>

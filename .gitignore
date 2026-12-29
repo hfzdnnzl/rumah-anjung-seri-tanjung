@@ -1,0 +1,13 @@
+# Dependencies and local tooling
+node_modules/
+**/node_modules/
+.DS_Store
+*.log
+
+# Generated QA previews (final renders are committed)
+**/*.preview.png
+**/*.preview.jpg
+
+# Local editor/OS metadata
+.vscode/
+.idea/

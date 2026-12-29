@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" role="img" aria-labelledby="title desc">
+  <title id="title">Revision C: open lower floor and two independent roof tiers</title>
+  <desc id="desc">A schematic front-to-back section. The upper timber storey sits within the footprint of a wider open lower deck. A separate first-storey roof slopes down in front and at the back; an independent main roof caps the upper storey.</desc>
+  <defs>
+    <pattern id="board" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#9b6a46"/><path d="M9 0V10" stroke="#5e402f" stroke-width="1" opacity=".46"/></pattern>
+    <pattern id="deck" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#c69a71"/><path d="M11 0V12" stroke="#6a4934" stroke-width="1" opacity=".45"/></pattern>
+    <marker id="tip" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8l2-4z" fill="#467b6a"/></marker>
+  </defs>
+  <rect width="1100" height="580" fill="#faf5eb"/>
+  <path d="M36 78h1028M36 516h1028" fill="none" stroke="#c7baa4"/>
+  <g fill="#744a32" font-family="Arial, sans-serif" font-size="13" font-weight="bold" letter-spacing="2.2">
+    <text x="37" y="49">RUMAH ANJUNG SERI TANJUNG</text><text x="1062" y="49" text-anchor="end">REV C / MASSING SECTION</text>
+  </g>
+  <path d="M65 466h963v29H65z" fill="#e7dfca"/><path d="M65 466h963" stroke="#a5987c" stroke-width="1.5"/>
+  <g stroke="#8a796a" stroke-width="1" stroke-dasharray="5 5" fill="none">
+    <path d="M326 240V468m492-228v228"/>
+  </g>
+  <!-- roofed deck and the clipped, enclosed service block at the back -->
+  <path d="M195 429H875v14H195z" fill="url(#deck)" stroke="#62442f" stroke-width="3"/>
+  <path d="M195 430h-19v8h-19v9h-19v9h-19v10" fill="none" stroke="#835b3d" stroke-width="5"/>
+  <path d="M574 232h244v197H574z" fill="#b0805c" opacity=".28"/>
+  <path d="M574 428V250h244v178" fill="none" stroke="#875e46" stroke-width="2" stroke-dasharray="5 5" opacity=".58"/>
+  <g fill="#9c8a78" stroke="#736559" stroke-width="2"><path d="M208 454h31v12h-31zM312 454h31v12h-31zM561 454h31v12h-31zM800 454h31v12h-31zM852 454h31v12h-31z"/></g>
+  <g fill="#684832"><path d="M217 312h12v143h-12zM320 248h14v207h-14zM568 249h14v207h-14zM808 249h14v207h-14zM859 313h13v142h-13z"/></g>
+  <!-- upper sleeping volume and two independent roofs -->
+  <path d="M326 136h492v113H326z" fill="url(#board)" stroke="#67442c" stroke-width="2"/>
+  <path d="M326 236h492v14H326z" fill="#6a4a35"/>
+  <path d="M284 144 473 111 573 88 675 111 863 144 860 153 675 121 573 98 473 121 287 153Z" fill="#303d3c" stroke="#263735" stroke-width="3"/>
+  <path d="M321 221 336 221 336 231 327 231 172 323 166 314Z" fill="#364645" stroke="#253634" stroke-width="3"/>
+  <path d="M818 221 908 313 902 323 812 231 805 231 805 221Z" fill="#364645" stroke="#253634" stroke-width="3"/>
+  <path d="M172 324 327 232m485 0 90 92" fill="none" stroke="#b79060" stroke-width="3"/>
+  <path d="M412 156h74v51h-74zm249 0h74v51h-74z" fill="#46564b" stroke="#e1bb89" stroke-width="4"/>
+  <path d="M449 156v51m249-51v51" fill="none" stroke="#e1bb89" stroke-width="3"/>
+  <!-- open lower living space diagram -->
+  <path d="M243 356h289" fill="none" stroke="#467b6a" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#tip)"/>
+  <path d="M239 374h290" fill="none" stroke="#467b6a" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#tip)" opacity=".51"/>
+  <path d="M272 430v-20h60v20m-58-20v-13h9v13m108 20v-13h39v13" fill="none" stroke="#a77953" stroke-width="3.3"/>
+  <g font-family="Arial, sans-serif">
+    <text x="567" y="166" fill="#fff4e4" text-anchor="middle" font-size="15" font-weight="bold">UPPER TIMBER STOREY</text>
+    <text x="567" y="188" fill="#fff4e4" text-anchor="middle" font-size="12">+3.70 m floor · set in from deck edge</text>
+    <text x="395" y="321" fill="#294e43" text-anchor="middle" font-weight="bold" font-size="14">OPEN, SHADED LIVING LEVEL</text>
+    <text x="691" y="369" fill="#62442f" text-anchor="middle" font-weight="bold" font-size="14">LOCKABLE REAR CORE</text>
+    <text x="691" y="392" fill="#62442f" text-anchor="middle" font-size="12">Kitchen · guest room · bath</text>
+    <text x="110" y="227" fill="#303d3c" font-size="13" font-weight="bold">LOWER ROOF</text>
+    <text x="110" y="246" fill="#675748" font-size="12">Wraps all four sides</text>
+    <path d="M187 254 229 277" stroke="#8f7056" stroke-width="1.5" fill="none"/>
+    <circle cx="229" cy="277" r="3.3" fill="#8f7056"/>
+    <text x="922" y="429" fill="#675748" font-size="13">+0.60 m deck</text>
+    <text x="922" y="460" fill="#675748" font-size="13">Grade</text>
+    <text x="38" y="548" fill="#675748" font-size="13">SOUTH / FRONT</text>
+    <text x="551" y="548" fill="#675748" text-anchor="middle" font-size="13">Front-to-back massing diagram · not to scale</text>
+    <text x="1061" y="548" fill="#675748" text-anchor="end" font-size="13">NORTH / REAR</text>
+  </g>
+</svg>

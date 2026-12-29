@@ -1,0 +1,17 @@
+import { chromium } from 'playwright-core';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+mkdirSync('models', { recursive: true });
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+page.on('pageerror', err => console.log('[pageerror]', err.message));
+await page.goto('http://127.0.0.1:4173/?ui=0', { waitUntil: 'domcontentloaded' });
+await page.waitForFunction(() => window.__ready === true || window.__error, { timeout: 240000 });
+console.log('model ready; exporting GLB…');
+const t0 = Date.now();
+const b64 = await page.evaluate(async () => await window.__viewer.exportGLBBase64(1024));
+const buf = Buffer.from(b64, 'base64');
+const out = resolve('models/rumah-besar-seri-tanjung.glb');
+writeFileSync(out, buf);
+console.log('saved', out, (buf.length / 1048576).toFixed(1) + ' MB', 'in', ((Date.now() - t0) / 1000).toFixed(1) + 's');
+await browser.close();

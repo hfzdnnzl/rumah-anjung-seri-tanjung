@@ -1,0 +1,7 @@
+.intro h1{font-size:clamp(3rem,7.6vw,6.9rem)}
+.visual-pair{display:grid;grid-template-columns:1.08fr 1fr;gap:1.05rem;align-items:start}.visual-pair figure{margin:0}.visual-pair img{display:block;width:100%;border:1px solid #c9bda9}.notes{margin:1.45rem 0 0}
+.budget-note{border-top:1px solid var(--line);padding-top:.65rem;margin-top:1.1rem;font-size:.91rem}
+@media(max-width:740px){.visual-pair{grid-template-columns:1fr}}
+@media print{
+  .intro h1{font-size:29pt}.massing,.layout{break-before:page;padding-top:1mm}.detail>.eyebrow{margin-bottom:1mm}.lead{max-width:105ch;margin-bottom:3mm}.visual-pair{gap:4mm}.visual-pair img{height:72mm;object-fit:contain;background:#faf5eb}.notes{margin-top:4mm}.plan-sheet img{max-height:112mm}.budget-note{padding-top:1.5mm;margin-top:2mm;font-size:8pt}.budget-note,footer,.visual-pair figure{break-inside:avoid}
+}

@@ -1,0 +1,18 @@
+import { build } from 'esbuild';
+import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const here = fileURLToPath(new URL('.', import.meta.url));
+const result = await build({ absWorkingDir: here, entryPoints: ['viewer.mjs'], bundle: true, write: false, minify: true, format: 'iife', legalComments: 'inline', target: 'es2020' });
+const js = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+const html = String.raw`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rumah Anjung Seri Tanjung | Revision E · Exterior study</title>
+<style>
+:root{color-scheme:light;--ink:#24332b;--paper:#f3eee4;--brass:#9a6b43;--hair:#4e644831}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 system-ui,sans-serif}.page{height:100dvh;display:flex;flex-direction:column;min-height:380px}
+header{padding:16px 27px 17px;display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--hair)}.eyebrow{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700}.subtitle{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:#566253;text-align:right}h1{font:500 clamp(20px,3.8vw,35px)/1.1 Georgia,serif;letter-spacing:-.02em;margin:4px 0 0}#stage{background:linear-gradient(180deg,#abc6d2 0%,#c9d8d8 39%,#e1dfc7 68%,#c3bf98 100%);flex:1 1 auto;min-height:220px;position:relative;overflow:hidden}canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 24px;gap:10px;border-top:1px solid var(--hair)}nav{display:flex;flex-wrap:wrap;align-items:center;gap:5px}button{font:600 11px/1.4 system-ui,sans-serif;color:var(--ink);background:transparent;cursor:pointer;border:1px solid var(--hair);padding:7px 9px;border-radius:3px}button:hover{border-color:#8c6548}button[aria-pressed=true]{background:var(--ink);color:#f6efe2;border-color:var(--ink)}#site{margin-left:8px}#mode{color:#4f5d50;font-size:10px}.still header,.still footer{display:none}.still .page{min-height:0}#fail{position:absolute;left:12px;bottom:12px;margin:0;background:var(--paper);padding:10px 13px}.still #fail{display:none}@media(max-width:600px){header,footer{padding:11px 12px}.subtitle{font-size:8px;max-width:125px}button{font-size:10px;padding:5px 6px}#mode{display:none}}
+</style></head><body><div class="page">
+<header><div><div class="eyebrow">Seri Menanti study · Revision E</div><h1>Rumah Anjung Seri Tanjung</h1></div><div class="subtitle">Curved Malay layar roof<br>Matching gables on both storeys &amp; balcony</div></header>
+<main id="stage"><p id="fail" hidden>WebGL is unavailable in this browser. Open the included exterior images instead.</p></main>
+<footer><nav aria-label="Camera views"><button data-shot="hero">Front angle</button><button data-shot="front">Front elevation</button><button data-shot="serambi">Veranda</button><button data-shot="rear">Rear angle</button><button data-shot="high">Roof overview</button><button data-shot="left">Left layar</button><button data-shot="right">Right layar</button><button id="site" aria-pressed="true">Landscape</button></nav><span id="mode"></span></footer>
+</div><script>window.addEventListener('error',e=>{window.revisionError=e.message;document.querySelector('#fail').hidden=false});</script>`;
+writeFileSync(here + 'index.html', html + '<script>' + js + '</script></body></html>\n');
+console.log('Bundled self-contained revision-e/3d/index.html');

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rumah Besar Seri Tanjung — Palace-inspired Malay House</title>
+  <meta name="description" content="Interactive 3D concept for Rumah Besar Seri Tanjung: a five-bedroom, palace-inspired Malay family residence with a modern interior." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2317241f' stroke='%23c9a252' stroke-width='2'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='26' text-anchor='middle' fill='%23e3c58a'%3EST%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Interactive 3D model of Rumah Besar Seri Tanjung"></canvas>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-crest"><span>ST</span></div>
+      <p class="loader-kicker">Rumah Besar</p>
+      <h1 class="loader-title">Seri Tanjung</h1>
+      <p class="loader-sub">A palace-inspired Malay family residence</p>
+      <div class="loader-track"><span id="loader-bar"></span></div>
+      <p id="loader-status" class="loader-status">Preparing the model…</p>
+    </div>
+  </div>
+
+  <div class="ui">
+    <header id="topbar">
+      <a class="brand" href="#" aria-label="Rumah Besar Seri Tanjung">
+        <span class="brand-crest">ST</span>
+        <span class="brand-copy">
+          <span class="brand-kicker">Concept design · Rumah Besar</span>
+          <span class="brand-title">Seri Tanjung</span>
+          <span class="brand-sub">A palace-inspired Malay family residence</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button class="pill ghost" id="btn-labels" data-plan-only type="button" aria-pressed="true">Labels</button>
+        <button class="pill" id="btn-rotate" type="button">Auto-rotate</button>
+        <button class="pill" id="btn-daynight" type="button" data-mode="day">Dusk</button>
+        <button class="pill solid" id="btn-about" type="button">The concept</button>
+      </div>
+    </header>
+
+    <aside id="side-card" aria-label="About this concept">
+      <button id="side-close" class="icon-btn" type="button" aria-label="Collapse panel">×</button>
+      <p class="eyebrow">An original Malay palace-inspired home</p>
+      <h2 class="side-title">A palace outside.<br /><em>A home inside.</em></h2>
+      <p class="side-lead">Five bedrooms, a library-study and a double-height great hall, wrapped in steep tiered roofs, carved gables and a deep timber serambi — with a calm, modern interior built for everyday family life.</p>
+      <div class="stats">
+        <div class="stat"><strong>5</strong><span>Bedrooms</span></div>
+        <div class="stat"><strong>1</strong><span>Study</span></div>
+        <div class="stat"><strong>2</strong><span>Storeys</span></div>
+        <div class="stat"><strong>4,940</strong><span>sq ft enclosed</span></div>
+      </div>
+      <div class="downloads">
+        <a href="Rumah-Besar-Seri-Tanjung-Design-Book.pdf" target="_blank" rel="noopener"><span>Design book</span><span class="arrow">PDF ↗</span></a>
+        <a href="plans/01-ground-floor-plan.png" target="_blank" rel="noopener"><span>Ground floor plan</span><span class="arrow">PNG ↗</span></a>
+        <a href="plans/02-first-floor-plan.png" target="_blank" rel="noopener"><span>Upper floor plan</span><span class="arrow">PNG ↗</span></a>
+        <a href="models/rumah-besar-seri-tanjung.glb" download><span>3D model</span><span class="arrow">GLB ↓</span></a>
+      </div>
+      <p class="fineprint">Concept design only — not for construction. Layout, structure and services to be developed with registered consultants.</p>
+    </aside>
+    <button id="side-open" class="side-open" type="button" aria-label="Show design information">Design notes <span>+</span></button>
+
+    <nav id="scene-nav" aria-label="Guided views">
+      <button type="button" data-shot="exterior" class="active">Exterior</button>
+      <button type="button" data-shot="rear">Rear</button>
+      <button type="button" data-shot="hall">Great Hall</button>
+      <button type="button" data-shot="dining">Dining &amp; Kitchen</button>
+      <button type="button" data-shot="master">Master Suite</button>
+      <button type="button" data-shot="study">Study</button>
+      <button type="button" data-shot="loft">Family Loft</button>
+      <button type="button" data-shot="ground">Ground Plan</button>
+      <button type="button" data-shot="upper">Upper Plan</button>
+    </nav>
+
+    <div id="plan-badge" hidden></div>
+    <p id="hint" class="hint"><span>Drag</span> to orbit &nbsp;·&nbsp; <span>Scroll</span> to zoom &nbsp;·&nbsp; <span>Right-drag</span> to pan &nbsp;·&nbsp; <span>H</span> hides the interface</p>
+    <p class="credit">Rumah Besar Seri Tanjung &nbsp;·&nbsp; Concept 01 &nbsp;·&nbsp; 2026</p>
+  </div>
+
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-scrim" data-close-drawer></div>
+    <article class="drawer-panel" role="dialog" aria-modal="true" aria-label="The concept">
+      <button class="drawer-close" type="button" data-close-drawer aria-label="Close">×</button>
+      <p class="eyebrow dark">The concept</p>
+      <h2>Istana di luar,<br /><em>rumah moden di dalam.</em></h2>
+      <p class="drawer-lead">Palace grandeur on the outside; a warm, modern family home inside. Seri Tanjung is an original composition that translates the Malay palace vocabulary — steep tiered roofs, carved <em>tebar layar</em> gables, deep <em>serambi</em> and <em>anjung</em>, timber balustrades and brass finials — into a generous five-bedroom residence.</p>
+
+      <div class="drawer-grid">
+        <div><span class="num">01</span><h3>Arrival</h3></div>
+        <p>A symmetrical garden court, reflecting pool and a broad flight of stone steps. Six carved columns carry the steep <em>anjung</em> gable; four-leaf carved doors open into the double-height Great Hall, where the view runs straight through the dining room to the rear garden.</p>
+        <div><span class="num">02</span><h3>Living</h3></div>
+        <p>The 69 m² <em>Ruang Tamu</em> rises to an exposed-timber roof with a ridge lantern. A grand staircase climbs the east wall to a lofted family gallery — the social heart of the upper floor — with a 6 m window to the garden and a carved rail overlooking the hall.</p>
+        <div><span class="num">03</span><h3>Private rooms</h3></div>
+        <p>Two elder-friendly guest suites sit on the ground floor. Upstairs, the Master and Bedroom 2 occupy the front gables, each with dressing room and ensuite; Bedroom 3 sits beside the family loft. The 31 m² study, lined with merbau bookcases, opens off the dining room and onto the rear verandah.</p>
+        <div><span class="num">04</span><h3>Modern interior</h3></div>
+        <p>An open kitchen with 3 m island and full appliance wall, adjoining wet kitchen and laundry, spa bathrooms, gym/flex room, upper laundry, bar pantry and smart lighting. Materials are restrained: merbau, limewash, honed stone, linen, rattan and aged brass, with songket-inspired emerald, ochre and rust.</p>
+        <div><span class="num">05</span><h3>Structure &amp; climate</h3></div>
+        <p>A reinforced-concrete frame, raised stone plinth and slabs free the timber to be timber. Steep roofs and deep eaves (up to 2.8 m) shade every opening; the raised floor, cross-ventilation, double-height stack effect and ridge lantern keep the house cool. Roof water is harvested for the garden.</p>
+        <div><span class="num">06</span><h3>The site</h3></div>
+        <p>On an indicative 40 × 47 m lot, the house is set back 26 m behind a formal front garden. A west-side drive leads to a three-car carport. The rear garden holds a <em>wakaf</em> pavilion beneath palms and frangipani. Orientation can be mirrored or rotated for the actual site.</p>
+      </div>
+
+      <h3 class="drawer-h3">The plan in numbers</h3>
+      <table class="room-table">
+        <thead><tr><th>Space</th><th>Malay</th><th>Floor</th><th>m²</th><th>sq ft</th></tr></thead>
+        <tbody>
+          <tr><td>Great Hall</td><td>Ruang Tamu</td><td>G</td><td>69.1</td><td>744</td></tr>
+          <tr><td>Dining</td><td>Ruang Makan</td><td>G</td><td>37.0</td><td>398</td></tr>
+          <tr><td>Kitchen</td><td>Dapur</td><td>G</td><td>33.6</td><td>362</td></tr>
+          <tr><td>Wet kitchen &amp; laundry</td><td>Dapur Basah</td><td>G</td><td>21.3</td><td>229</td></tr>
+          <tr><td>Study / library</td><td>Bilik Belajar</td><td>G</td><td>31.4</td><td>338</td></tr>
+          <tr><td>Guest Suite 1</td><td>Bilik 4</td><td>G</td><td>35.8</td><td>386</td></tr>
+          <tr><td>Guest Suite 2</td><td>Bilik 5</td><td>G</td><td>35.8</td><td>386</td></tr>
+          <tr><td>Master Suite</td><td>Bilik Utama</td><td>U</td><td>35.8</td><td>386</td></tr>
+          <tr><td>Bedroom 2 Suite</td><td>Bilik 2</td><td>U</td><td>35.8</td><td>386</td></tr>
+          <tr><td>Bedroom 3 Suite</td><td>Bilik 3</td><td>U</td><td>28.8</td><td>310</td></tr>
+          <tr><td>Family loft &amp; gallery</td><td>Ruang Keluarga</td><td>U</td><td>60.5</td><td>651</td></tr>
+          <tr><td>Gym / flex + laundry + lobbies</td><td>Gim / Cucian</td><td>U</td><td>36.4</td><td>392</td></tr>
+          <tr class="total"><td>Enclosed total</td><td></td><td></td><td>458.9</td><td>4,939</td></tr>
+          <tr class="muted"><td>Covered verandahs</td><td>Serambi</td><td>G</td><td>124.2</td><td>1,337</td></tr>
+        </tbody>
+      </table>
+      <p class="drawer-note">Indicative areas to room boundaries. Powder room (2.7 m²) sits within the Great Hall footprint and is not double-counted. Site 40 × 47 m (1,880 m² / 0.46 acre) is indicative.</p>
+
+      <div class="drawer-actions">
+        <a class="btn-dark" href="Rumah-Besar-Seri-Tanjung-Design-Book.pdf" target="_blank" rel="noopener">Open the design book ↗</a>
+        <a class="btn-outline" href="plans/03-site-plan.png" target="_blank" rel="noopener">Site plan ↗</a>
+        <a class="btn-outline" href="models/rumah-besar-seri-tanjung.glb" download>Download GLB ↓</a>
+      </div>
+      <p class="fineprint dark">Original concept study. Not a replica of any specific palace. Concept only — not for construction. Precedents referenced for cultural context: Istana Seri Menanti, Istana Kenangan and the Malay vernacular of <em>bumbung panjang</em>, <em>serambi</em>, <em>anjung</em> and <em>tebar layar</em>.</p>
+    </article>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
