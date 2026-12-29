@@ -2,6 +2,8 @@
 
 A raised Malay timber house concept with **curved layar roof gables on both roof tiers** and a matching arched upper-balcony canopy. The design keeps the lower veranda open while enclosing living and dining behind lockable doors, and provides five bedrooms, three bathrooms and a separate downstairs study.
 
+**Hosted site:** [https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/](https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/)
+
 ![Rumah Anjung Seri Tanjung Revision E exterior](revision-e/3d/01-hero-exterior.png)
 
 ## Explore Revision E
@@ -9,14 +11,16 @@ A raised Malay timber house concept with **curved layar roof gables on both roof
 | Deliverable | Link |
 |---|---|
 | Design book — 8 landscape pages | [Rumah-Anjung-Seri-Tanjung-Revision-E.pdf](revision-e/Rumah-Anjung-Seri-Tanjung-Revision-E.pdf) |
-| Interactive 3D studio | [revision-e/interiors/studio.html](revision-e/interiors/studio.html) |
-| Exterior 3D viewer | [revision-e/3d/index.html](revision-e/3d/index.html) |
-| Dimensioned floor plans | [revision-e/plans/floor-plans.svg](revision-e/plans/floor-plans.svg) |
-| Overview page | [revision-e/index.html](revision-e/index.html) |
+| Interactive 3D studio | [hosted](https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/interiors/studio.html) · [source](revision-e/interiors/studio.html) |
+| Exterior 3D viewer | [hosted](https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/3d/index.html) · [source](revision-e/3d/index.html) |
+| Dimensioned floor plans | [hosted SVG](https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/plans/floor-plans.svg) · [source](revision-e/plans/floor-plans.svg) |
+| Overview page | [hosted](https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/) · [source](revision-e/index.html) |
 | Left layar elevation | [revision-e/3d/06-left-layar.png](revision-e/3d/06-left-layar.png) |
 | Right layar elevation | [revision-e/3d/07-right-layar.png](revision-e/3d/07-right-layar.png) |
 
-**Viewing the 3D models:** clone or download the repository and open `revision-e/interiors/studio.html` or `revision-e/3d/index.html` directly in Chrome. Both are self-contained offline viewers; no server is required. The studio opens on the full exterior and includes cutaways, Room Exhibits, Walk mode (WASD), Daylight/Evening lighting and animated doors. The exterior viewer includes **Left layar** and **Right layar** elevation presets.
+**Viewing the 3D models:** open the [hosted Revision E site](https://hfzdnnzl.github.io/rumah-anjung-seri-tanjung/) in a WebGL-capable browser, or clone/download the repository and open `revision-e/interiors/studio.html` or `revision-e/3d/index.html` directly in Chrome. Both are self-contained offline viewers; no server is required. The studio opens on the full exterior and includes cutaways, Room Exhibits, Walk mode (WASD), Daylight/Evening lighting and animated doors. The exterior viewer includes **Left layar** and **Right layar** elevation presets.
+
+The hosted site is published by GitHub Actions from the `revision-e/` directory (`.github/workflows/pages.yml`).
 
 ## Revision E at a glance
 
